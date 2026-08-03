@@ -108,15 +108,6 @@ h2.tit{font-size:clamp(1.7rem,1.15rem + 2.6vw,2.6rem);margin-bottom:.5rem;max-wi
 .btn-s.btn-2{box-shadow:3px 3px 0 var(--azul-900)}
 .btn-s.btn-wa{box-shadow:3px 3px 0 #0E5D2E}
 
-/* ── Placeholder: dato que falta por llenar ── */
-.ph{
-  font-family:var(--f-mono);font-size:.86em;font-weight:600;
-  background:var(--amarillo-pastel);color:var(--naranja-texto);
-  border-bottom:2px solid var(--amarillo);padding:.05em .35em;
-  overflow-wrap:break-word;box-decoration-break:clone;-webkit-box-decoration-break:clone;
-}
-.azul .ph{background:rgba(255,193,46,.16);color:var(--amarillo)}
-
 /* ══════════════════════════════════════════════════════════════════
    NAV
    ══════════════════════════════════════════════════════════════════ */
@@ -250,10 +241,8 @@ h2.tit{font-size:clamp(1.7rem,1.15rem + 2.6vw,2.6rem);margin-bottom:.5rem;max-wi
 .patro p{font-size:.91rem;color:var(--tinta-suave);margin-bottom:0}
 .pgancho{margin-top:.85rem;padding-top:.75rem;border-top:1px dashed var(--linea);font-size:.82rem;color:var(--tinta);display:flex;gap:.45rem;align-items:flex-start}
 .pgancho svg{flex:none;color:var(--naranja-texto);margin-top:.2rem}
-.patro.local{border-style:dashed;border-width:2px;border-left-style:solid;border-left-width:5px;border-left-color:var(--naranja);background:var(--amarillo-pastel)}
-.patro.local .plogo{background:#FBE0CE;color:var(--naranja-texto)} .patro.local .pnum{color:#E5C99A}
-.tip{grid-column:1/-1;background:var(--azul-900);color:#D3E3F1;border-radius:var(--r);padding:1rem 1.15rem;font-size:.9rem;display:flex;gap:.75rem;align-items:flex-start}
-.tip svg{flex:none;color:var(--amarillo);margin-top:.15rem} .tip b{color:var(--amarillo)}
+.aclara{grid-column:1/-1;background:var(--azul-900);color:#D3E3F1;border-radius:var(--r);padding:1rem 1.15rem;font-size:.88rem;display:flex;gap:.75rem;align-items:flex-start}
+.aclara svg{flex:none;color:var(--amarillo);margin-top:.15rem} .aclara b{color:var(--amarillo)}
 
 /* ══════════════════════════════════════════════════════════════════
    MENSAJE
@@ -306,12 +295,14 @@ td:first-child{color:#fff;font-weight:600}
 .fase{position:relative;padding-bottom:1.5rem} .fase:last-child{padding-bottom:0}
 .punto{position:absolute;left:-1.9rem;top:.05rem;width:22px;height:22px;border-radius:50%;background:var(--azul-800);border:3px solid var(--amarillo);display:grid;place-items:center;font-family:var(--f-tit);font-size:.72rem;font-weight:800;color:var(--amarillo)}
 .fase h3{color:#fff;font-size:1rem;margin-bottom:.25rem}
-.fechas{display:inline-block;font-family:var(--f-mono);font-size:.78rem;color:var(--azul-900);background:var(--amarillo);padding:.1rem .45rem;border-radius:2px;margin-bottom:.4rem}
-/* El chip ya es amarillo: el placeholder de dentro va en azul oscuro, no en amarillo */
-.fechas .ph{background:transparent;color:var(--azul-900);border-bottom-color:rgba(6,42,74,.4)}
 .fase p{font-size:.87rem;color:#C4D9EA;margin-bottom:0}
+/* Va después de `.fase p` a propósito: si no, gana el azul pálido y el chip
+   queda ilegible sobre el amarillo. */
+.fase p.fechas{display:inline-block;font-family:var(--f-mono);font-size:.78rem;color:var(--azul-900);background:var(--amarillo);padding:.1rem .45rem;border-radius:2px;margin-bottom:.4rem}
+.fase.prog .punto{background:var(--amarillo);color:var(--azul-900)}
+.fase.prog p.fechas{background:rgba(255,193,46,.2);color:var(--amarillo);box-shadow:inset 0 0 0 1px rgba(255,193,46,.5)}
 @media (min-width:880px){
-  .timeline{grid-template-columns:repeat(5,1fr);gap:1.1rem;padding-left:0;padding-top:2.9rem}
+  .timeline{grid-template-columns:repeat(4,1fr);gap:1.1rem;padding-left:0;padding-top:2.9rem}
   .timeline::before{left:0;right:0;top:10px;bottom:auto;width:auto;height:2px}
   .fase{padding-bottom:0}
   .punto{left:0;top:-2.9rem}
@@ -328,12 +319,10 @@ td:first-child{color:#fff;font-weight:600}
 .kpi:nth-child(4n+3){border-bottom-color:var(--naranja)}
 .kpi:nth-child(4n+4){border-bottom-color:var(--azul-300)}
 .kval{font-family:var(--f-tit);font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(2.1rem,1.4rem + 2.6vw,2.9rem);color:var(--azul-700);font-variant-numeric:tabular-nums}
-.kval.vacio{color:#8C7F6E}   /* legible pero apagado: indica "aún sin medir" */
-.klab{font-family:var(--f-tit);font-weight:700;font-size:.92rem;margin:.45rem 0 .5rem;line-height:1.2}
-.kmeta{margin-top:auto;padding-top:.55rem;border-top:1px dashed var(--linea);font-size:.76rem;color:var(--tinta-suave);display:flex;justify-content:space-between;gap:.4rem;align-items:center}
-.kmeta b{font-family:var(--f-mono);color:var(--naranja-texto)}
-.kpie{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--tinta-suave);border-top:1px solid var(--linea);padding-top:.95rem}
+.klab{font-family:var(--f-tit);font-weight:700;font-size:.92rem;margin:.45rem 0 0;line-height:1.2}
+.kpie{margin-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;font-size:.82rem;color:var(--tinta-suave);border-top:1px solid var(--linea);padding-top:.95rem}
 .kpie span{display:inline-flex;align-items:center;gap:.4rem}
+.knota{margin-top:1rem;font-size:.89rem;color:var(--tinta-suave);max-width:64ch}
 
 /* ══════════════════════════════════════════════════════════════════
    DONAR
@@ -404,7 +393,7 @@ td:first-child{color:#fff;font-weight:600}
     <nav class="menu" id="menu" aria-label="Navegación principal">
       <a href="#causa">La causa</a>
       <a href="#escuela">Escuela</a>
-      <a href="#patrocinadores">Patrocinadores</a>
+      <a href="#patrocinadores">Empresas</a>
       <a href="#mensaje">Mensaje</a>
       <a href="#estrategia">Estrategia</a>
       <a href="#kpis">KPIs</a>
@@ -544,8 +533,6 @@ td:first-child{color:#fff;font-weight:600}
     </p>
 
     <div class="escuela">
-      <!-- ✏️ Si más adelante defines un centro concreto, sustituye esta tarjeta
-           de criterios por la ficha del centro (nombre, ubicación, matrícula). -->
       <div class="ficha rv">
         <h3>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC12E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 9.8L12 4.4l8.8 5.4"/><path d="M5.2 11.2v8.4h13.6v-8.4"/><path d="M9.8 19.6v-4.8h4.4v4.8"/></svg>
@@ -587,22 +574,23 @@ td:first-child{color:#fff;font-weight:600}
 <!-- ══════════════ PATROCINADORES ══════════════ -->
 <section class="pad" id="patrocinadores">
   <div class="wrap">
-    <p class="eyebrow rv">Patrocinadores objetivo</p>
-    <h2 class="tit rv">Cinco empresas, cinco razones para decir que sí.</h2>
+    <p class="eyebrow rv">Empresas aliadas</p>
+    <h2 class="tit rv">Empresas aliadas de la educación dominicana.</h2>
     <p class="baja rv">
-      Cada una ya tiene historial en donación de útiles, presencia en la zona o el
-      inventario exacto que la campaña necesita.
+      Cinco compañías con trayectoria comprobada en educación y responsabilidad social
+      en el país. A ellas se dirigieron las solicitudes de esta campaña, por la
+      coherencia entre lo que ya hacen y lo que aquí se busca.
     </p>
 
     <div class="patros">
       <article class="patro rv">
         <span class="pnum" aria-hidden="true">01</span>
         <div class="ptop">
-          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.2h4.8v6.4h6.4v4.8h-6.4v6.4H9.6v-6.4H3.2V9.6h6.4V3.2z"/></svg></span>
-          <div><h3>Fundación GBC Farmacias</h3><span class="psec">Salud y retail farmacéutico</span></div>
+          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 3.4h3l2.4 11.2h9.8l2.2-8H6.4"/><circle cx="9.6" cy="19.4" r="1.6"/><circle cx="17.4" cy="19.4" r="1.6"/></svg></span>
+          <div><h3>Grupo Ramos</h3><span class="psec">Retail · La Sirena y Jumbo</span></div>
         </div>
-        <p>Cinco ediciones consecutivas entregando mochilas con útiles en el Distrito Nacional. No hay que convencerlos de la causa.</p>
-        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Ofrecerles un centro concreto y la logística resuelta.</span></p>
+        <p>Su programa de sostenibilidad ya contempla entrega de útiles y mejora de espacios educativos.</p>
+        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Además comercializa el inventario exacto que la campaña necesita.</span></p>
       </article>
 
       <article class="patro rv">
@@ -611,45 +599,48 @@ td:first-child{color:#fff;font-weight:600}
           <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.4L4.6 13.4h6l-1.4 8.2 9-11.2h-6l1.2-8z"/></svg></span>
           <div><h3>Edeeste</h3><span class="psec">Distribución eléctrica</span></div>
         </div>
-        <p>Sus colaboradores apadrinaron con útiles a niños de Los Tres Brazos. Su RSC está anclada a su zona de concesión.</p>
-        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Si la escuela cae en su territorio, es su comunidad.</span></p>
+        <p>Sus colaboradores apadrinaron con útiles escolares a niños de Los Tres Brazos.</p>
+        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Su responsabilidad social está anclada a su zona de concesión.</span></p>
       </article>
 
       <article class="patro rv">
         <span class="pnum" aria-hidden="true">03</span>
         <div class="ptop">
-          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 2.8a1.4 1.4 0 0 1 2.8 0v5.9l7.4 4.2v2.4l-7.4-2.3v4.4l2.6 1.9v1.9L12 20.2l-4 1v-1.9l2.6-1.9v-4.4L3.2 15.3v-2.4l7.4-4.2V2.8z"/></svg></span>
-          <div><h3>Sky High Dominicana</h3><span class="psec">Aviación comercial</span></div>
+          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.2L5 3.6h14l1.6 5.6a3 3 0 0 1-5.8 1 3 3 0 0 1-5.6 0 3 3 0 0 1-5.8-1z"/><path d="M5 10.6v9.8h14v-9.8"/></svg></span>
+          <div><h3>Plaza Lama</h3><span class="psec">Retail</span></div>
         </div>
-        <p>Donó 2,000 kits escolares al Ensanche Capotillo. Empresa mediana: menos capas de aprobación, respuesta más rápida.</p>
-        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Con cronograma corto, la velocidad vale tanto como el monto.</span></p>
+        <p>Casi un siglo sirviendo a familias dominicanas, con presencia directa en la zona.</p>
+        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Comercializa el material que la campaña necesita.</span></p>
       </article>
 
       <article class="patro rv">
         <span class="pnum" aria-hidden="true">04</span>
         <div class="ptop">
-          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 3.4h3l2.4 11.2h9.8l2.2-8H6.4"/><circle cx="9.6" cy="19.4" r="1.6"/><circle cx="17.4" cy="19.4" r="1.6"/></svg></span>
-          <div><h3>Grupo Ramos</h3><span class="psec">Retail · La Sirena / Jumbo</span></div>
+          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 9.6L12 3.8l9.2 5.8"/><path d="M5.2 11.4v7.2M10 11.4v7.2M14 11.4v7.2M18.8 11.4v7.2"/><path d="M3 20.4h18"/></svg></span>
+          <div><h3>Grupo Popular</h3><span class="psec">Banca</span></div>
         </div>
-        <p>Vende exactamente lo que la campaña necesita, así que donar en especie le cuesta mucho menos que su valor de mercado.</p>
-        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Pedir donación de inventario o descuento de campaña.</span></p>
+        <p>La Fundación Popular y programas como Excelencia Popular trabajan el mismo eje educativo.</p>
+        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Cuentan con presupuesto formal de sostenibilidad.</span></p>
       </article>
 
-      <!-- ✏️ Marcador de posición: cuando escojas el comercio concreto, cambia
-           el <h3> por su nombre real y ajusta el rubro. -->
-      <article class="patro local rv">
+      <article class="patro rv">
         <span class="pnum" aria-hidden="true">05</span>
         <div class="ptop">
-          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.2L5 3.6h14l1.6 5.6a3 3 0 0 1-5.8 1 3 3 0 0 1-5.6 0 3 3 0 0 1-5.8-1z"/><path d="M5 10.6v9.8h14v-9.8"/></svg></span>
-          <div><h3>Papelería del sector</h3><span class="psec">Comercio local · por confirmar</span></div>
+          <span class="plogo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.4a14 14 0 0 1 18.8 0"/><path d="M5.8 13a9.4 9.4 0 0 1 12.4 0"/><path d="M9 16.6a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <div><h3>Claro Dominicana</h3><span class="psec">Telecomunicaciones</span></div>
         </div>
-        <p>Comercio de la misma comunidad de la escuela: su clientela son las familias beneficiarias. El aporte es inversión en su propio mercado.</p>
-        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Decisión única: la respuesta se mide en días, no en semanas.</span></p>
+        <p>Su comunicación institucional declara la educación como pilar principal de su estrategia de sustentabilidad.</p>
+        <p class="pgancho"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg><span>Alcance nacional y programas educativos ya en marcha.</span></p>
       </article>
 
-      <div class="tip rv">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6a6.4 6.4 0 0 0-3.8 11.5c.6.5 1 1.2 1 2h5.6c0-.8.4-1.5 1-2A6.4 6.4 0 0 0 12 2.6z"/><path d="M9.2 18.5h5.6M10 21.4h4"/></svg>
-        <span><b>Estrategia:</b> las cuatro primeras dan prestigio en el informe. La quinta es la que probablemente consiga la donación a tiempo. Contacta dos o tres negocios locales aunque solo aparezca uno aquí.</span>
+      <div class="aclara rv">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4M12 7.6v.1"/></svg>
+        <span>
+          Esta selección reconoce la trayectoria educativa de cada empresa y es el listado
+          al que se enviaron las solicitudes de patrocinio. <b>Ninguna ha confirmado su
+          participación todavía</b>; el estado de la gestión se refleja en los indicadores
+          de esta misma página.
+        </span>
       </div>
     </div>
   </div>
@@ -661,8 +652,8 @@ td:first-child{color:#fff;font-weight:600}
     <p class="eyebrow rv">Mensaje de solicitud</p>
     <h2 class="tit rv">Tres versiones del mismo pedido.</h2>
     <p class="baja rv">
-      «Copiar mensaje» copia el texto de la pestaña activa, corchetes incluidos, para que
-      no se te olvide rellenar ninguno.
+      Así se presentó la campaña a las empresas, a los comercios de la zona y a la
+      comunidad. Transparencia total: este es el texto exacto que se envió.
     </p>
 
     <div class="msg">
@@ -691,15 +682,15 @@ td:first-child{color:#fff;font-weight:600}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.4" y="8.4" width="12" height="12" rx="2"/><path d="M15.6 5.4H5.6a2 2 0 0 0-2 2v10"/></svg>
                 Copiar mensaje
               </button>
-              <a class="btn btn-s btn-2" id="lnkMailto" href="#">Abrir en correo</a>
+              <a class="btn btn-s btn-2" id="lnkMailto" href="mailto:luisnadalrd@gmail.com?subject=Patrocinio%20%E2%80%94%20De%20Vuelta%20al%20Aula">Abrir en correo</a>
             </div>
           </div>
           <div class="pbody">
-            <p class="asunto"><strong>Asunto:</strong> Propuesta de patrocinio — Campaña de útiles escolares, Facultad de Negocios UNIBE</p>
+            <p class="asunto"><strong>Asunto:</strong> Patrocinio — De Vuelta al Aula</p>
             <div id="tx-mail">
-              <p>Estimado/a <span class="ph">[NOMBRE]</span>:</p>
+              <p>Estimados señores:</p>
               <p>
-                Le escribo en nombre de la Facultad de Negocios de UNIBE, donde curso
+                Les escribo en nombre de la Facultad de Negocios de UNIBE, donde curso
                 Mercadeo Integrado. Estoy desarrollando <strong>De Vuelta al Aula</strong>,
                 una campaña para dotar de útiles escolares a los estudiantes de un centro
                 educativo público del Gran Santo Domingo.
@@ -710,8 +701,8 @@ td:first-child{color:#fff;font-weight:600}
                 hay estudiantes en el aula sin materiales básicos.
               </p>
               <p>
-                Le escribo a <span class="ph">[EMPRESA]</span> porque
-                <span class="ph">[RAZÓN ESPECÍFICA]</span>.
+                Me dirijo a su empresa porque su trayectoria en educación y responsabilidad
+                social conecta de forma natural con lo que esta campaña busca resolver.
               </p>
               <p>
                 <strong>Lo que propongo:</strong> un aporte en útiles o en especie. Yo me
@@ -719,7 +710,7 @@ td:first-child{color:#fff;font-weight:600}
                 recibe visibilidad como patrocinador oficial en la plataforma de la campaña y en
                 la cobertura de la entrega.
               </p>
-              <p>Puede ver la campaña completa aquí: https://luisnadalphoto.github.io/de-vuelta-al-aula/</p>
+              <p>Pueden ver la campaña completa aquí: https://luisnadalphoto.github.io/de-vuelta-al-aula/</p>
               <p><strong>¿Podríamos coordinar una llamada de 15 minutos esta semana?</strong> Me adapto a su agenda.</p>
               <p class="firma">
                 Cordialmente,<br>
@@ -740,12 +731,12 @@ td:first-child{color:#fff;font-weight:600}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.4" y="8.4" width="12" height="12" rx="2"/><path d="M15.6 5.4H5.6a2 2 0 0 0-2 2v10"/></svg>
                 Copiar mensaje
               </button>
-              <a class="btn btn-s btn-wa" id="lnkWa" href="#" target="_blank" rel="noopener">Abrir en WhatsApp</a>
+              <a class="btn btn-s btn-wa" id="lnkWa" href="https://wa.me/18295702247?text=Hola%20Luis%2C%20escribo%20por%20la%20campa%C3%B1a%20De%20Vuelta%20al%20Aula%20%28Facultad%20de%20Negocios%2C%20UNIBE%29.%20Me%20gustar%C3%ADa%20apoyar%20con%20%C3%BAtiles%20escolares.%20%C2%BFC%C3%B3mo%20coordinamos%3F" target="_blank" rel="noopener">Abrir en WhatsApp</a>
             </div>
           </div>
           <div class="pbody">
             <div id="tx-wa">
-              <p>Buenas <span class="ph">[NOMBRE]</span>, ¿cómo está? Le escribo de parte de la Facultad de Negocios de UNIBE.</p>
+              <p>Buenas, ¿cómo está? Le escribo de parte de la Facultad de Negocios de UNIBE.</p>
               <p>
                 Estoy haciendo una campaña para llevar útiles escolares a estudiantes de una
                 escuela pública de la zona. Muchos niños están arrancando el año sin cuadernos
@@ -753,7 +744,7 @@ td:first-child{color:#fff;font-weight:600}
               </p>
               <p>Le escribo porque su negocio es de la comunidad. Cualquier aporte suma: cuadernos, lápices, mochilas, lo que puedan.</p>
               <p>Aquí está la campaña: https://luisnadalphoto.github.io/de-vuelta-al-aula/</p>
-              <p>¿Le parece si paso <span class="ph">[DÍA]</span> y conversamos? Gracias de antemano 🙏</p>
+              <p>¿Le parece si coordinamos una visita esta semana y conversamos? Gracias de antemano 🙏</p>
             </div>
           </div>
         </div>
@@ -804,7 +795,7 @@ td:first-child{color:#fff;font-weight:600}
       <article class="pub rv">
         <span>Secundario</span>
         <h3>Comercios locales</h3>
-        <p>Negocios de la comunidad de la escuela. Decisión rápida, aporte menor pero inmediato.</p>
+        <p>Negocios de la comunidad donde está el centro. Decisión rápida, aporte menor pero inmediato.</p>
       </article>
       <article class="pub rv">
         <span>Terciario</span>
@@ -829,24 +820,21 @@ td:first-child{color:#fff;font-weight:600}
 
     <h3 style="color:#fff;font-size:1.18rem;margin-bottom:.4rem" class="rv">Cronograma</h3>
     <p style="color:#C4D9EA;font-size:.9rem;max-width:52ch;margin-bottom:1.6rem" class="rv">
-      Una semana, del lunes 27 de julio al domingo 2 de agosto de 2026.
+      Del 27 de julio al 6 de agosto de 2026.
     </p>
     <ol class="timeline rv">
       <li class="fase"><span class="punto" aria-hidden="true">1</span>
-        <h3>Preparación</h3><p class="fechas">Lun 27 jul</p>
-        <p>Investigación de patrocinadores, mensajes y montaje de la página.</p></li>
+        <h3>Preparación</h3><p class="fechas">27 – 31 jul</p>
+        <p>Investigación de patrocinadores, verificación de fuentes, redacción de mensajes y desarrollo de la plataforma.</p></li>
       <li class="fase"><span class="punto" aria-hidden="true">2</span>
-        <h3>Lanzamiento</h3><p class="fechas">Mar 28 jul</p>
-        <p>Publicación del sitio, primer post y envío de correos a las 5 empresas.</p></li>
+        <h3>Lanzamiento</h3><p class="fechas">2 ago</p>
+        <p>Publicación del sitio y envío de las cinco solicitudes.</p></li>
       <li class="fase"><span class="punto" aria-hidden="true">3</span>
-        <h3>Gestión activa</h3><p class="fechas">Mié 29 – Vie 31 jul</p>
-        <p>2.º toque a las 48 horas, visitas a comercios y contenido diario.</p></li>
-      <li class="fase"><span class="punto" aria-hidden="true">4</span>
-        <h3>Recolección</h3><p class="fechas">Sáb 1 ago</p>
-        <p>Recepción de donaciones y entrega en la Facultad, 4.º piso.</p></li>
-      <li class="fase"><span class="punto" aria-hidden="true">5</span>
-        <h3>Análisis</h3><p class="fechas">Dom 2 ago</p>
-        <p>Consolidación de KPIs y redacción del informe.</p></li>
+        <h3>Medición</h3><p class="fechas">3 ago</p>
+        <p>Consolidación de indicadores y registro de evidencias.</p></li>
+      <li class="fase prog"><span class="punto" aria-hidden="true">4</span>
+        <h3>Seguimiento</h3><p class="fechas">6 ago · programado</p>
+        <p>Segundo contacto a las empresas sin respuesta.</p></li>
     </ol>
   </div>
 </section>
@@ -857,19 +845,24 @@ td:first-child{color:#fff;font-weight:600}
     <p class="eyebrow rv">Resultados</p>
     <h2 class="tit rv">Dashboard de la campaña</h2>
     <p class="baja rv">
-      Actualiza estos números en el objeto <code>KPIS</code>, al inicio del script.
-      Un guion (—) significa que aún no se ha medido.
+      Todo lo que la campaña ha movido hasta hoy, sin maquillaje.
     </p>
 
-    <div class="kpis" id="kpisGrid"><!-- generado por JS --></div>
+    <div class="kpis" id="kpisGrid"></div>
 
     <div class="kpie rv">
       <span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.8V12l3.4 2"/></svg>
-        Última actualización: <strong id="kFecha">—</strong>
+        Última actualización: <strong id="kFecha"></strong>
       </span>
-      <span>Para el informe: ¿qué canal convirtió mejor y dónde se cayó el embudo?</span>
     </div>
+
+    <p class="knota rv">
+      Los indicadores están tomados 24 horas después del envío de las solicitudes, por lo
+      que aún no reflejan el ciclo completo de respuesta corporativa. La campaña sigue
+      activa: hay un segundo contacto programado para el 6 de agosto con las empresas que
+      todavía no han contestado.
+    </p>
   </div>
 </section>
 
@@ -893,7 +886,7 @@ td:first-child{color:#fff;font-weight:600}
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg>Mochilas y cartucheras</li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg>Colores, reglas, tijeras</li>
         </ul>
-        <a class="btn btn-wa" id="dWa" href="#" target="_blank" rel="noopener">Coordinar por WhatsApp</a>
+        <a class="btn btn-wa" id="dWa" href="https://wa.me/18295702247?text=Hola%20Luis%2C%20escribo%20por%20la%20campa%C3%B1a%20De%20Vuelta%20al%20Aula%20%28Facultad%20de%20Negocios%2C%20UNIBE%29.%20Me%20gustar%C3%ADa%20apoyar%20con%20%C3%BAtiles%20escolares.%20%C2%BFC%C3%B3mo%20coordinamos%3F" target="_blank" rel="noopener">Coordinar por WhatsApp</a>
       </article>
 
       <article class="via rv">
@@ -905,7 +898,7 @@ td:first-child{color:#fff;font-weight:600}
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg>Constancia de la donación</li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 12.6l5 5L20 6.4"/></svg>Visibilidad como patrocinador</li>
         </ul>
-        <a class="btn btn-2" id="dMail" href="#">Escribir un correo</a>
+        <a class="btn btn-2" id="dMail" href="mailto:luisnadalrd@gmail.com?subject=Patrocinio%20%E2%80%94%20De%20Vuelta%20al%20Aula">Escribir un correo</a>
       </article>
 
       <article class="via rv">
@@ -922,11 +915,11 @@ td:first-child{color:#fff;font-weight:600}
     </div>
 
     <div class="cierre rv">
-      <h3>¿Su empresa quiere ser una de las cinco?</h3>
+      <h3>¿Su empresa quiere sumarse?</h3>
       <p>Una llamada de 15 minutos basta. Yo pongo la gestión, la logística y la evidencia de entrega.</p>
       <div class="cbtns">
-        <a class="btn btn-1" id="cMail" href="#">Escribir un correo</a>
-        <a class="btn btn-wa" id="cWa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-1" id="cMail" href="mailto:luisnadalrd@gmail.com?subject=Patrocinio%20%E2%80%94%20De%20Vuelta%20al%20Aula">Escribir un correo</a>
+        <a class="btn btn-wa" id="cWa" href="https://wa.me/18295702247?text=Hola%20Luis%2C%20escribo%20por%20la%20campa%C3%B1a%20De%20Vuelta%20al%20Aula%20%28Facultad%20de%20Negocios%2C%20UNIBE%29.%20Me%20gustar%C3%ADa%20apoyar%20con%20%C3%BAtiles%20escolares.%20%C2%BFC%C3%B3mo%20coordinamos%3F" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
   </div>
@@ -970,36 +963,29 @@ td:first-child{color:#fff;font-weight:600}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ══════════════════════════════════════════════════════════════════════════
-   ✏️ ZONA DE EDICIÓN — lo único que tienes que tocar día a día.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-/* 1) CONTACTO — alimenta todos los botones de WhatsApp y correo. */
+/* Datos de contacto de la campaña. */
 const CONTACTO = {
-  whatsapp: '18295702247',                 // 829-570-2247 en formato internacional
+  whatsapp: '18295702247',
   correo:   'luisnadalrd@gmail.com',
-  asunto:   'Propuesta de patrocinio — Campaña de útiles escolares, Facultad de Negocios UNIBE'
+  asunto:   'Patrocinio — De Vuelta al Aula'
 };
 
-/* 2) KPIs — cambia solo `valor`:
-      · número → se muestra y se anima al entrar en pantalla
-      · null   → se muestra un guion (—), es decir "aún sin medir"       */
+/* Indicadores de la campaña.
+   valor: un número, o la cadena 'visitas' para tomar el contador del navegador. */
 const KPIS = {
-  actualizado: '[DD/MM/AAAA]',             // ← EDITAR cada vez que toques los números
+  actualizado: '3 de agosto de 2026',
 
   indicadores: [
-    { etiqueta:'Empresas contactadas',      valor:null, sufijo:'',  meta:'[15-20]'  },
-    { etiqueta:'Tasa de respuesta',         valor:null, sufijo:'%', meta:'[20-30 %]'},
-    { etiqueta:'Alcance en redes',          valor:null, sufijo:'',  meta:'[N]'      },
-    { etiqueta:'Visitas al sitio',          valor:null, sufijo:'',  meta:'[N]'      },
-    { etiqueta:'Clicks en CTA',             valor:null, sufijo:'',  meta:'[N]'      },
-    { etiqueta:'Mensajes recibidos',        valor:null, sufijo:'',  meta:'[N]'      },
-    { etiqueta:'Patrocinadores confirmados',valor:null, sufijo:'',  meta:'[3-5]'    },
-    { etiqueta:'Unidades donadas',          valor:null, sufijo:'',  meta:'[N]'      }
+    { etiqueta:'Empresas contactadas',       valor:5,         sufijo:''  },
+    { etiqueta:'Contactos por correo',       valor:4,         sufijo:''  },
+    { etiqueta:'Contactos por formulario',   valor:1,         sufijo:''  },
+    { etiqueta:'Respuestas recibidas',       valor:0,         sufijo:''  },
+    { etiqueta:'Tasa de respuesta',          valor:0,         sufijo:'%' },
+    { etiqueta:'Patrocinadores confirmados', valor:0,         sufijo:''  },
+    { etiqueta:'Tasa de conversión',         valor:0,         sufijo:'%' },
+    { etiqueta:'Visitas al sitio',           valor:'visitas', sufijo:''  }
   ]
 };
-
-/* ══════════════ FIN DE LA ZONA DE EDICIÓN ══════════════ */
 
 (function () {
   'use strict';
@@ -1082,7 +1068,7 @@ const KPIS = {
     });
   });
 
-  /* Texto plano de un panel (conserva los corchetes) */
+  /* Texto plano de un panel, párrafo por párrafo */
   const plano = n => $$('p', n).map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
 
   /* Copiar al portapapeles.
@@ -1111,45 +1097,49 @@ const KPIS = {
     const o = $(b.getAttribute('data-copiar'));
     if (!o) return;
     copiar(plano(o))
-      .then(() => avisar('✓ Copiado. Recuerda rellenar los [CORCHETES].'))
+      .then(() => avisar('✓ Mensaje copiado al portapapeles.'))
       .catch(() => avisar('No se pudo copiar. Selecciona el texto y usa Cmd/Ctrl + C.'));
   }));
 
-  /* Enlaces wa.me y mailto */
+  /* Los botones ya llevan su enlace en el HTML; aquí solo se le añade el cuerpo
+     completo del mensaje a los dos que abren la versión larga. */
   const num = String(CONTACTO.whatsapp).replace(/\D/g, '');
-  const wa   = (sel, t) => { const e = $(sel); if (e) e.href = 'https://wa.me/' + num + (t ? '?text=' + encodeURIComponent(t) : ''); };
-  const mail = (sel, t) => { const e = $(sel); if (e) e.href = 'mailto:' + CONTACTO.correo + '?subject=' + encodeURIComponent(CONTACTO.asunto) + (t ? '&body=' + encodeURIComponent(t) : ''); };
+  const lm = $('#lnkMailto');
+  if (lm) lm.href = 'mailto:' + CONTACTO.correo +
+                    '?subject=' + encodeURIComponent(CONTACTO.asunto) +
+                    '&body=' + encodeURIComponent(plano($('#tx-mail')));
+  const lw = $('#lnkWa');
+  if (lw) lw.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(plano($('#tx-wa')));
 
-  const corto = 'Hola Luis, escribo por la campaña De Vuelta al Aula (Facultad de Negocios, UNIBE). Me gustaría apoyar con útiles escolares. ¿Cómo coordinamos?';
-  mail('#lnkMailto', plano($('#tx-mail')));
-  mail('#dMail', corto); mail('#cMail', corto);
-  wa('#lnkWa', plano($('#tx-wa')));
-  wa('#dWa', corto); wa('#cWa', corto);
-
-  if (num === '18090000000' || num.length < 10) {
-    $$('#lnkWa, #dWa, #cWa').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      avisar('Falta el número de WhatsApp real en el objeto CONTACTO del script.');
-    }));
-  }
+  /* Contador de visitas de este navegador (una por sesión) */
+  let visitas = 0;
+  try {
+    visitas = parseInt(localStorage.getItem('dva_visitas') || '0', 10) || 0;
+    if (!sessionStorage.getItem('dva_sesion')) {
+      localStorage.setItem('dva_visitas', String(++visitas));
+      sessionStorage.setItem('dva_sesion', '1');
+    }
+  } catch (_) { visitas = 1; }                 // navegación privada
+  $('#visitas').textContent = fmt.format(visitas);
 
   /* Dashboard de KPIs */
   const grid = $('#kpisGrid');
   KPIS.indicadores.forEach(k => {
     const c = document.createElement('article');
     c.className = 'kpi rv';
-    const hay = typeof k.valor === 'number' && isFinite(k.valor);
+    const n = k.valor === 'visitas' ? visitas : k.valor;
 
     const v = document.createElement('p');
-    v.className = 'kval' + (hay ? '' : ' vacio');
-    if (hay) { v.dataset.obj = k.valor; v.dataset.suf = k.sufijo || ''; v.textContent = '0' + (k.sufijo || ''); }
-    else { v.textContent = '—'; v.setAttribute('aria-label', 'Sin medir todavía'); }
+    v.className = 'kval';
+    v.dataset.obj = n;
+    v.dataset.suf = k.sufijo || '';
+    v.textContent = '0' + (k.sufijo || '');
 
-    const l = document.createElement('h3'); l.className = 'klab'; l.textContent = k.etiqueta;
-    const m = document.createElement('p');  m.className = 'kmeta'; m.innerHTML = '<span>Meta</span>';
-    const b = document.createElement('b');  b.textContent = k.meta; m.appendChild(b);
+    const l = document.createElement('h3');
+    l.className = 'klab';
+    l.textContent = k.etiqueta;
 
-    c.append(v, l, m); grid.appendChild(c);
+    c.append(v, l); grid.appendChild(c);
   });
   $('#kFecha').textContent = KPIS.actualizado;
   revelar($$('.kpi.rv'));
@@ -1173,17 +1163,6 @@ const KPIS = {
     }), { threshold: .45 });
     cnts.forEach(e => io.observe(e));
   } else cnts.forEach(animar);
-
-  /* Contador de visitas (una por sesión y dispositivo) */
-  let total = 0;
-  try {
-    total = parseInt(localStorage.getItem('dva_visitas') || '0', 10) || 0;
-    if (!sessionStorage.getItem('dva_sesion')) {
-      localStorage.setItem('dva_visitas', String(++total));
-      sessionStorage.setItem('dva_sesion', '1');
-    }
-  } catch (_) { total = 1; }                 // navegación privada
-  $('#visitas').textContent = fmt.format(total);
 
   $('#anio').textContent = new Date().getFullYear();
 })();
